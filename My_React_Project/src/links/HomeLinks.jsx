@@ -5,14 +5,21 @@ import CardWeatherDecor from '../components/common/CardWeatherDecor'
 import { useWeather } from '../context/WeatherContext'
 
 const HomeLinks = () => {
-  const { meta } = useWeather()
+  const { meta, weatherMode, weatherEnabled } = useWeather()
+  const isWindy = weatherMode === 'tornado' && weatherEnabled
 
   return (
     <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {DAYS_DATA.map((day, idx) => (
         <div
           key={day.id}
-          className="group relative h-full transition duration-300 hover:-translate-y-1.5"
+          className={`group relative h-full transition duration-300 hover:-translate-y-1.5 ${
+            isWindy
+              ? idx % 2 === 0
+                ? 'animate-[card-breeze-sway_3.6s_ease-in-out_infinite]'
+                : 'animate-[card-breeze-sway_4.1s_ease-in-out_-1.5s_infinite]'
+              : ''
+          }`}
         >
           {/* Weather Decorations sitting ON/AROUND each card */}
           <CardWeatherDecor variant="card" index={idx} />

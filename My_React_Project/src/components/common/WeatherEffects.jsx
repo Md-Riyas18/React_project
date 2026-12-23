@@ -46,33 +46,55 @@ const SUN_MOTES = [
   { pos: 'left-[90%] top-[28%]', size: 'h-2 w-2', anim: 'animate-[sun-mote_4.6s_ease-in-out_-0.8s_infinite]' },
 ]
 
-// Clean stylized tornado swirling loops (lightweight, friendly, balanced)
-const TORNADO_LOOPS = [
-  { top: 'top-[14%]', size: 'h-10 w-[340px] sm:w-[420px]', anim: 'animate-[tornado-band-drift_2.8s_ease-in-out_infinite]' },
-  { top: 'top-[24%]', size: 'h-9 w-[280px] sm:w-[340px]', anim: 'animate-[tornado-band-drift_2.4s_ease-in-out_-0.4s_infinite]' },
-  { top: 'top-[34%]', size: 'h-8 w-[225px] sm:w-[270px]', anim: 'animate-[tornado-band-drift_2.1s_ease-in-out_-0.9s_infinite]' },
-  { top: 'top-[44%]', size: 'h-7 w-[178px] sm:w-[215px]', anim: 'animate-[tornado-band-drift_1.9s_ease-in-out_-0.3s_infinite]' },
-  { top: 'top-[54%]', size: 'h-6 w-[138px] sm:w-[165px]', anim: 'animate-[tornado-band-drift_1.7s_ease-in-out_-0.7s_infinite]' },
-  { top: 'top-[63%]', size: 'h-5 w-[104px] sm:w-[125px]', anim: 'animate-[tornado-band-drift_1.5s_ease-in-out_-1.1s_infinite]' },
-  { top: 'top-[72%]', size: 'h-4 w-[76px] sm:w-[92px]', anim: 'animate-[tornado-band-drift_1.35s_ease-in-out_-0.5s_infinite]' },
-  { top: 'top-[80%]', size: 'h-3.5 w-[52px] sm:w-[66px]', anim: 'animate-[tornado-band-drift_1.2s_ease-in-out_-0.2s_infinite]' },
+// Silky curved wind streams sweeping left->right and right->left across the entire screen
+const WIND_STREAMS = [
+  { top: 'top-[10%]', w: 'w-72 sm:w-96', anim: 'animate-[wind-sweep-lr_4.6s_linear_0s_infinite]' },
+  { top: 'top-[22%]', w: 'w-60 sm:w-80', anim: 'animate-[wind-sweep-rl_5.8s_linear_-1.2s_infinite]' },
+  { top: 'top-[32%]', w: 'w-80 sm:w-[28rem]', anim: 'animate-[wind-sweep-lr_4.1s_linear_-2.1s_infinite]' },
+  { top: 'top-[44%]', w: 'w-64 sm:w-80', anim: 'animate-[wind-sweep-lr_5.3s_linear_-0.8s_infinite]' },
+  { top: 'top-[54%]', w: 'w-72 sm:w-96', anim: 'animate-[wind-sweep-rl_6.2s_linear_-2.8s_infinite]' },
+  { top: 'top-[64%]', w: 'w-80 sm:w-[26rem]', anim: 'animate-[wind-sweep-lr_4.4s_linear_-3.3s_infinite]' },
+  { top: 'top-[76%]', w: 'w-64 sm:w-80', anim: 'animate-[wind-sweep-lr_5s_linear_-1.7s_infinite]' },
+  { top: 'top-[86%]', w: 'w-72 sm:w-96', anim: 'animate-[wind-sweep-rl_5.5s_linear_-0.5s_infinite]' },
+  { top: 'top-[18%]', w: 'w-56 sm:w-72', anim: 'animate-[wind-sweep-lr_3.8s_linear_-2.6s_infinite]' },
+  { top: 'top-[60%]', w: 'w-60 sm:w-80', anim: 'animate-[wind-sweep-lr_4.8s_linear_-4.1s_infinite]' },
 ]
 
-// Leaves swirling playfully in the tornado breeze
-const SWIRLING_LEAVES = [
-  { pos: 'left-[48%] top-[78%]', size: 'h-7 w-7', color: '#16a34a', anim: 'animate-[leaf-tornado_3.2s_linear_0s_infinite]' },
-  { pos: 'left-[54%] top-[68%]', size: 'h-6 w-6', color: '#ca8a04', anim: 'animate-[leaf-tornado_2.8s_linear_-0.8s_infinite]' },
-  { pos: 'left-[44%] top-[82%]', size: 'h-8 w-8', color: '#15803d', anim: 'animate-[leaf-tornado_3.6s_linear_-1.6s_infinite]' },
-  { pos: 'left-[52%] top-[60%]', size: 'h-6 w-6', color: '#d97706', anim: 'animate-[leaf-tornado_2.5s_linear_-0.4s_infinite]' },
-  { pos: 'left-[46%] top-[72%]', size: 'h-7 w-7', color: '#22c55e', anim: 'animate-[leaf-tornado_3.1s_linear_-2.1s_infinite]' },
-  { pos: 'left-[56%] top-[84%]', size: 'h-6 w-6', color: '#b45309', anim: 'animate-[leaf-tornado_2.9s_linear_-1.3s_infinite]' },
-  { pos: 'left-[42%] top-[58%]', size: 'h-7 w-7', color: '#65a30d', anim: 'animate-[leaf-tornado_3.4s_linear_-0.6s_infinite]' },
-  { pos: 'left-[50%] top-[76%]', size: 'h-5 w-5', color: '#ea580c', anim: 'animate-[leaf-tornado_2.4s_linear_-1.9s_infinite]' },
-  { pos: 'left-[58%] top-[66%]', size: 'h-7 w-7', color: '#166534', anim: 'animate-[leaf-tornado_3.5s_linear_-2.5s_infinite]' },
-  { pos: 'left-[45%] top-[50%]', size: 'h-6 w-6', color: '#4d7c0f', anim: 'animate-[leaf-tornado_2.7s_linear_-1.1s_infinite]' },
-  { pos: 'left-[32%] top-[74%]', size: 'h-6 w-6', color: '#22c55e', anim: 'animate-[leaf-tornado_3.8s_linear_-0.9s_infinite]' },
-  { pos: 'left-[68%] top-[70%]', size: 'h-6 w-6', color: '#ca8a04', anim: 'animate-[leaf-tornado_3.3s_linear_-1.7s_infinite]' },
+// Leaves drifting gracefully back and forth across the entire viewport
+const BLOWING_LEAVES = [
+  { top: 'top-[12%]', size: 'h-6 w-6', color: '#16a34a', anim: 'animate-[leaf-glide-lr_7.5s_linear_0s_infinite]' },
+  { top: 'top-[20%]', size: 'h-5 w-5', color: '#ca8a04', anim: 'animate-[leaf-glide-rl_8.6s_linear_-2.2s_infinite]' },
+  { top: 'top-[28%]', size: 'h-7 w-7', color: '#22c55e', anim: 'animate-[leaf-glide-lr_6.8s_linear_-3.6s_infinite]' },
+  { top: 'top-[36%]', size: 'h-5 w-5', color: '#d97706', anim: 'animate-[leaf-glide-rl_7.9s_linear_-1.1s_infinite]' },
+  { top: 'top-[44%]', size: 'h-6 w-6', color: '#15803d', anim: 'animate-[leaf-glide-lr_8.2s_linear_-5.2s_infinite]' },
+  { top: 'top-[52%]', size: 'h-6 w-6', color: '#65a30d', anim: 'animate-[leaf-glide-rl_7.2s_linear_-4.4s_infinite]' },
+  { top: 'top-[60%]', size: 'h-7 w-7', color: '#b45309', anim: 'animate-[leaf-glide-lr_6.5s_linear_-2.8s_infinite]' },
+  { top: 'top-[68%]', size: 'h-5 w-5', color: '#4d7c0f', anim: 'animate-[leaf-glide-rl_8.8s_linear_-0.6s_infinite]' },
+  { top: 'top-[76%]', size: 'h-6 w-6', color: '#16a34a', anim: 'animate-[leaf-glide-lr_7.8s_linear_-6.1s_infinite]' },
+  { top: 'top-[84%]', size: 'h-5 w-5', color: '#ea580c', anim: 'animate-[leaf-glide-rl_7.4s_linear_-3.1s_infinite]' },
+  { top: 'top-[16%]', size: 'h-5 w-5', color: '#22c55e', anim: 'animate-[leaf-glide-lr_9.1s_linear_-4.9s_infinite]' },
+  { top: 'top-[48%]', size: 'h-7 w-7', color: '#ca8a04', anim: 'animate-[leaf-glide-lr_7.1s_linear_-1.6s_infinite]' },
+  { top: 'top-[72%]', size: 'h-6 w-6', color: '#15803d', anim: 'animate-[leaf-glide-lr_8.5s_linear_-3.9s_infinite]' },
+  { top: 'top-[32%]', size: 'h-5 w-5', color: '#65a30d', anim: 'animate-[leaf-glide-rl_6.9s_linear_-5.7s_infinite]' },
 ]
+
+const WindRibbon = ({ className }) => (
+  <svg viewBox="0 0 360 56" fill="none" className={className} aria-hidden="true">
+    <path
+      d="M4 34 C72 34 118 14 190 22 C248 28 292 42 332 28 C346 23 350 12 340 8 C330 4 322 14 329 21"
+      stroke="currentColor"
+      strokeWidth="3"
+      strokeLinecap="round"
+    />
+    <path
+      d="M40 46 C110 46 154 32 224 38 C264 41 292 48 310 40"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeOpacity="0.6"
+    />
+  </svg>
+)
 
 const LeafIcon = ({ className, color }) => (
   <svg viewBox="0 0 24 24" className={className} fill="none" aria-hidden="true">
@@ -171,43 +193,24 @@ const WeatherEffects = ({ mode = 'snow', enabled = true }) => {
         className="pointer-events-none fixed inset-0 z-10 overflow-hidden motion-reduce:hidden"
         aria-hidden="true"
       >
-        {/* Soft breezy sky wash */}
-        <div className="absolute inset-0 bg-gradient-to-b from-slate-300/25 via-emerald-100/15 to-teal-100/20 dark:from-slate-900/45 dark:via-slate-800/25 dark:to-teal-950/30" />
+        {/* Fresh breezy emerald-teal sky tint */}
+        <div className="absolute inset-0 bg-gradient-to-r from-teal-100/25 via-emerald-50/15 to-cyan-100/25 dark:from-teal-950/35 dark:via-slate-900/15 dark:to-emerald-950/35" />
 
-        {/* Clean stylized normal tornado funnel */}
-        <div className="fixed left-1/2 top-0 h-screen w-[520px] origin-top animate-[tornado-core-sway_5.8s_ease-in-out_infinite]">
-          {/* Soft top cloud puff */}
-          <div className="absolute left-1/2 top-[2%] h-24 w-[440px] -translate-x-1/2 rounded-full bg-gradient-to-b from-slate-400/40 via-slate-300/25 to-transparent blur-xl dark:from-slate-500/40 dark:via-slate-600/20" />
-
-          {/* Clean tapering swirling loops */}
-          {TORNADO_LOOPS.map((loop, idx) => (
-            <div
-              key={idx}
-              className={`absolute left-1/2 rounded-full border-2 border-slate-500/35 bg-gradient-to-r from-slate-400/10 via-white/35 to-slate-400/10 backdrop-blur-[1px] will-change-transform dark:border-sky-200/25 dark:from-slate-500/10 dark:via-sky-100/20 dark:to-slate-500/10 ${loop.top} ${loop.size} ${loop.anim}`}
-            />
-          ))}
-
-          {/* Gentle curved wind ribbon lines */}
-          <svg
-            viewBox="0 0 320 420"
-            className="absolute left-1/2 top-[12%] h-[74vh] w-[360px] -translate-x-1/2 opacity-55"
-            fill="none"
-          >
-            <path
-              d="M25 20 C120 40 240 28 295 55 C240 88 80 78 58 118 C110 152 245 140 262 178 C205 212 95 202 88 242 C135 272 225 266 226 302 C180 328 118 328 122 362 C152 384 192 386 168 412"
-              stroke="currentColor"
-              className="text-slate-500/60 dark:text-sky-200/50"
-              strokeWidth="4"
-              strokeLinecap="round"
-            />
-          </svg>
-        </div>
-
-        {/* Swirling leaves flying in the wind */}
-        {SWIRLING_LEAVES.map((leaf, idx) => (
+        {/* Flowing silky wind gusts sweeping back and forth everywhere */}
+        {WIND_STREAMS.map((stream, idx) => (
           <div
             key={idx}
-            className={`fixed drop-shadow-[0_2px_6px_rgba(0,0,0,0.2)] will-change-transform ${leaf.pos} ${leaf.anim}`}
+            className={`fixed left-0 text-teal-600/45 will-change-transform dark:text-teal-200/45 ${stream.top} ${stream.w} ${stream.anim}`}
+          >
+            <WindRibbon className="h-auto w-full" />
+          </div>
+        ))}
+
+        {/* Drifting colorful leaves carried back and forth across the entire screen */}
+        {BLOWING_LEAVES.map((leaf, idx) => (
+          <div
+            key={idx}
+            className={`fixed left-0 drop-shadow-[0_2px_6px_rgba(0,0,0,0.2)] will-change-transform ${leaf.top} ${leaf.anim}`}
           >
             <LeafIcon className={leaf.size} color={leaf.color} />
           </div>
