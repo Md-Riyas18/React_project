@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@theme {
+  @keyframes snowfall-left {
+    0% {
+      transform: translate3d(0, -10vh, 0) rotate(0deg);
+    }
+    50% {
+      transform: translate3d(-24px, 50vh, 0) rotate(180deg);
+    }
+    100% {
+      transform: translate3d(12px, 112vh, 0) rotate(360deg);
+    }
+  }
+
+  @keyframes snowfall-right {
+    0% {
+      transform: translate3d(0, -10vh, 0) rotate(0deg);
+    }
+    50% {
+      transform: translate3d(24px, 50vh, 0) rotate(180deg);
+    }
+    100% {
+      transform: translate3d(-12px, 112vh, 0) rotate(360deg);
+    }
+  }
+}
