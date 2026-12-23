@@ -42,7 +42,7 @@ const Snowfall = ({ enabled = true }) => {
       {SNOWFLAKES.map((flake, idx) => (
         <span
           key={idx}
-          className={`pointer-events-none fixed -top-[5vh] select-none text-sky-100 drop-shadow-[0_0_8px_rgba(186,230,253,0.7)] will-change-transform ${flake.pos} ${flake.size} ${flake.opacity} ${flake.anim}`}
+          className={`pointer-events-none fixed -top-[5vh] select-none text-sky-400/75 drop-shadow-[0_0_8px_rgba(56,189,248,0.45)] will-change-transform dark:text-sky-100 dark:drop-shadow-[0_0_8px_rgba(186,230,253,0.7)] ${flake.pos} ${flake.size} ${flake.opacity} ${flake.anim}`}
         >
           {flake.char}
         </span>

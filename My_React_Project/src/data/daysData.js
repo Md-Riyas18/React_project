@@ -187,7 +187,28 @@ export const DAYS_DATA = [
         description: 'Multi-field controlled form (name, age, email) with Tailwind styled CRUD cards.',
       },
     ],
-  },
+    },
+    {
+    id: 'day-10',
+    dayNumber: 'DAY - 10',
+    shortLabel: 'Day-10',
+    path: '/day-10',
+    title: 'CRUD Operations Practice',
+    description: 'Practicing Create, Read, Update, and Delete operations using React useState, arrays, and objects.',
+    icon: 'clipboard',
+    sourceFolder: 'Day-10/project/src/App.jsx',
+    badgeLabel: 'App.jsx',
+    programs: [
+        {
+            id: 'obj-file',
+            label: 'Main Project',
+            name: 'CRUD Operations Practice',
+            componentName: 'App.jsx (ControlledState)',
+            path: '/day-10',
+            description: 'Practice Create, Read, Update, and Delete operations using a controlled multi-input form with name, age, and email fields.',
+        },
+    ],
+},
 ]
 
 export const getDayById = (id) => DAYS_DATA.find((day) => day.id === id)

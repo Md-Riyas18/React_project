@@ -16,6 +16,7 @@ import Day06 from '../pages/Day-06/Day06'
 import Day07 from '../pages/Day-07/Day07'
 import Day08 from '../pages/Day-08/Day08'
 import Day09 from '../pages/Day-09/Day09'
+import Day10 from '../pages/Day-10/Day10'
 
 // Day-04 Nested Route Components (matching original Day-04/routerproject/src/App.jsx)
 import Day04Home from '../components/Day-04/Home'
@@ -34,6 +35,7 @@ import Day07Home from '../components/Day-07/Home'
 import Day07Arr from '../components/Day-07/Arr'
 import Day07Obj from '../components/Day-07/Obj'
 import Day07ArrofObj from '../components/Day-07/ArrofObj'
+
 
 const AppRoutes = () => {
   return (
@@ -95,7 +97,9 @@ const AppRoutes = () => {
         <Route path="day-08" element={<Day08 />} />
 
         {/* Day-09: project/src/App.jsx (Objfile) */}
-        <Route path="day-09" element={<Day09 />} />
+              <Route path="day-09" element={<Day09 />} />
+              
+              <Route path="day-10" element={<Day10/>} />
 
         {/* 404 Catch-All Route */}
         <Route path="*" element={<NotFound />} />
