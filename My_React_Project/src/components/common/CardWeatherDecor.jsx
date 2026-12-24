@@ -1,10 +1,11 @@
+import { memo } from 'react'
 import { useWeather } from '../../context/WeatherContext'
 
 // Fluffy cute bird perched on top edge of a card in Sun mode
 const PerchedBird = ({ color = '#f59e0b', belly = '#fef3c7', flip = false, delayClass = '' }) => (
   <svg
     viewBox="0 0 36 28"
-    className={`h-6 w-8 origin-bottom drop-shadow-[0_2px_4px_rgba(0,0,0,0.2)] animate-[bird-bob_2.8s_ease-in-out_infinite] ${delayClass} ${
+    className={`h-6 w-8 origin-bottom animate-[bird-bob_2.8s_ease-in-out_infinite] ${delayClass} ${
       flip ? '-scale-x-100' : ''
     }`}
     aria-hidden="true"
@@ -25,7 +26,7 @@ const PerchedBird = ({ color = '#f59e0b', belly = '#fef3c7', flip = false, delay
 const MiniTree = ({ side = 'left' }) => (
   <svg
     viewBox="0 0 64 72"
-    className={`pointer-events-none h-16 w-14 origin-bottom animate-[branch-sway_4.6s_ease-in-out_infinite] drop-shadow-[0_4px_8px_rgba(22,101,52,0.2)] ${
+    className={`pointer-events-none h-16 w-14 origin-bottom animate-[branch-sway_4.6s_ease-in-out_infinite] ${
       side === 'right' ? '-scale-x-100' : ''
     }`}
     aria-hidden="true"
@@ -45,7 +46,7 @@ const CardWindGust = ({ delayClass = '', className = '' }) => (
   <svg
     viewBox="0 0 220 28"
     fill="none"
-    className={`pointer-events-none h-5 w-40 text-teal-600/55 animate-[card-wind-streak_3.4s_ease-in-out_infinite] dark:text-teal-200/55 ${delayClass} ${className}`}
+    className={`pointer-events-none h-5 w-40 animate-[card-wind-streak_3.4s_ease-in-out_infinite] text-teal-600/55 dark:text-teal-200/55 ${delayClass} ${className}`}
     aria-hidden="true"
   >
     <path
@@ -64,11 +65,10 @@ const CardWindGust = ({ delayClass = '', className = '' }) => (
   </svg>
 )
 
-const CardWeatherDecor = ({ variant = 'card', index = 0 }) => {
+const CardWeatherDecor = memo(({ variant = 'card', index = 0 }) => {
   const { weatherMode, weatherEnabled } = useWeather()
   if (!weatherEnabled) return null
 
-  // ❄ SNOW: Fluffy accumulated snow drift sitting on top edge & left corner with tiny icicles
   if (weatherMode === 'snow') {
     const isHero = variant === 'hero'
     return (
@@ -76,9 +76,7 @@ const CardWeatherDecor = ({ variant = 'card', index = 0 }) => {
         <svg
           viewBox={isHero ? '0 0 600 34' : '0 0 300 32'}
           preserveAspectRatio="none"
-          className={`w-full drop-shadow-[0_4px_6px_rgba(148,163,184,0.35)] ${
-            isHero ? 'h-8' : 'h-7'
-          }`}
+          className={`w-full ${isHero ? 'h-8' : 'h-7'}`}
         >
           {isHero ? (
             <>
@@ -116,7 +114,6 @@ const CardWeatherDecor = ({ variant = 'card', index = 0 }) => {
     )
   }
 
-  // ☀ SUN: Cute perched birds sitting on top edge + swaying mini trees
   if (weatherMode === 'sun') {
     if (variant === 'hero') {
       return (
@@ -175,7 +172,6 @@ const CardWeatherDecor = ({ variant = 'card', index = 0 }) => {
     )
   }
 
-  // 🌧 RAIN: Glistening wet raindrop rim along the top edge of cards
   if (weatherMode === 'rain') {
     return (
       <div
@@ -185,7 +181,6 @@ const CardWeatherDecor = ({ variant = 'card', index = 0 }) => {
     )
   }
 
-  // 🌪 WIND / TORNADO: Flowing wind ribbons sweeping gracefully across the hero & EVERY Day card
   if (weatherMode === 'tornado') {
     const delays = [
       '',
@@ -208,15 +203,16 @@ const CardWeatherDecor = ({ variant = 'card', index = 0 }) => {
         />
         <CardWindGust
           delayClass="[animation-delay:-1.7s]"
-          className={variant === 'hero' ? 'absolute bottom-2 left-1/3 w-64' : 'absolute bottom-2 left-0 w-36 opacity-75'}
+          className={variant === 'hero' ? 'absolute bottom-2 left-1/3 w-64' : 'hidden sm:block absolute bottom-2 left-0 w-36 opacity-75'}
         />
-        {/* Gentle teal breezy top rim */}
         <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-teal-400/70 to-transparent" />
       </div>
     )
   }
 
   return null
-}
+})
+
+CardWeatherDecor.displayName = 'CardWeatherDecor'
 
 export default CardWeatherDecor
