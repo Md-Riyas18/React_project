@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Icon } from './Icons'
 import CardWeatherDecor from './CardWeatherDecor'
-import { useWeather } from '../../context/WeatherContext'
+import { useWeather } from './WeatherContext'
 
 const ProgramShell = ({ dayLabel, dayPath, title, componentName, description, children }) => {
   const { meta } = useWeather()

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Icon } from '../components/common/Icons'
+import { Icon } from '../components/Icons'
 
 const NotFound = () => {
   return (

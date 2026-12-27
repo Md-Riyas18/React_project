@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, Outlet, useLocation } from 'react-router-dom'
-import WeatherEffects from '../components/common/WeatherEffects'
-import { Icon } from '../components/common/Icons'
-import { DAYS_DATA } from '../data/daysData'
-import { weatherSound } from '../utils/weatherSounds'
-import { WeatherContext, WEATHER_META } from '../context/WeatherContext'
+import WeatherEffects from './WeatherEffects'
+import { Icon } from './Icons'
+import { DAYS_LIST } from '../Cardadding/daysList'
+import { weatherSound } from './weatherSounds'
+import { WeatherContext, WEATHER_META } from './WeatherContext'
 
 const WEATHER_OPTIONS = [
   { id: 'snow', icon: '❄', label: 'Snow' },
@@ -18,7 +18,7 @@ const getPageMeta = (pathname) => {
     return { title: 'Home', breadcrumb: '' }
   }
 
-  for (const day of DAYS_DATA) {
+  for (const day of DAYS_LIST) {
     if (pathname === day.path) {
       return {
         title: `${day.shortLabel} — ${day.title}`,
@@ -319,8 +319,8 @@ const MainLayout = () => {
       </header>
 
       {/* Main Content */}
-      <main className="relative z-20 flex-1 px-4 pb-8 pt-24 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-6xl">
+      <main className="relative z-20 flex-1 px-4 pb-8 pt-24 sm:px-6 lg:px-8 xl:px-10">
+        <div className="w-full">
           <WeatherContext.Provider value={contextValue}>
             <Outlet />
           </WeatherContext.Provider>

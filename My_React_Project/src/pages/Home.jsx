@@ -1,13 +1,14 @@
-import HomeLinks from '../links/HomeLinks'
-import CardWeatherDecor from '../components/common/CardWeatherDecor'
-import { useWeather } from '../context/WeatherContext'
+import DayCard from '../components/DayCard'
+import CardWeatherDecor from '../components/CardWeatherDecor'
+import { useWeather } from '../components/WeatherContext'
+import { DAYS_LIST } from '../Cardadding/daysList'
 
 const Home = () => {
   const { meta } = useWeather()
 
   return (
     <div className="space-y-8">
-      {/* Fast Apple Liquid Glass Hero */}
+      {/* Hero Banner */}
       <div className="group relative">
         <CardWeatherDecor variant="hero" />
 
@@ -38,7 +39,33 @@ const Home = () => {
         </div>
       </div>
 
-      <HomeLinks />
+      {/* Perfectly Aligned Auto-Fill Responsive Card Grid */}
+      <div className="grid auto-rows-fr grid-cols-1 gap-5 sm:grid-cols-[repeat(auto-fill,minmax(260px,1fr))] sm:gap-6">
+        {DAYS_LIST.map((day, idx) => (
+          <DayCard
+            key={day.path}
+            dayNumber={day.dayNumber}
+            title={day.title}
+            path={day.path}
+            icon={day.icon}
+            badgeLabel={day.badgeLabel}
+            index={idx}
+          />
+        ))}
+
+        {/*
+          Manual card example (just copy-paste & pass props!):
+
+          <DayCard
+            dayNumber="DAY - 11"
+            title="My New Project"
+            path="/day-11"
+            icon="zap"
+            badgeLabel="App.jsx"
+            index={DAYS_LIST.length}
+          />
+        */}
+      </div>
     </div>
   )
 }

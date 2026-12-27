@@ -1,5 +1,5 @@
 import { memo } from 'react'
-import { useWeather } from '../../context/WeatherContext'
+import { useWeather } from './WeatherContext'
 
 // Fluffy cute bird perched on top edge of a card in Sun mode
 const PerchedBird = ({ color = '#f59e0b', belly = '#fef3c7', flip = false, delayClass = '' }) => (
