@@ -1,36 +1,70 @@
 import Day01App from '../days/Day-01/Task1App'
 import Day02App from '../days/Day-02/PropsProjectApp'
 import Day03App from '../days/Day-03/ReactTestNotes'
+
 import Day04Mainrouter from '../days/Day-04/Mainrouter'
+import Day04Home from '../days/Day-04/Home'
+import Day04Student from '../days/Day-04/Student'
+import Day04About from '../days/Day-04/About'
+import Day04Content from '../days/Day-04/Content'
+import Day04Login from '../days/Day-04/Login'
+
 import Day05Mainrouter from '../days/Day-05/Mainrouter'
+import Day05Home from '../days/Day-05/Home'
+import Day05Contact from '../days/Day-05/Contact'
+import Day05About from '../days/Day-05/About'
+
 import Day06App from '../days/Day-06/Tasks'
+
 import Day07Render from '../days/Day-07/Render'
+import Day07Home from '../days/Day-07/Home'
+import Day07Arr from '../days/Day-07/Arr'
+import Day07Obj from '../days/Day-07/Obj'
+import Day07ArrofObj from '../days/Day-07/ArrofObj'
+
 import Day08App from '../days/Day-08/FileHandling'
 import Day09App from '../days/Day-09/Objfile'
 import Day10App from '../days/Day-10/ControlledState'
-import Day11 from '../days/Day-11/file/LocalStorage'
+
+import Day11MainRouter from '../days/Day-11/router/MainRouter'
+import Day11Home from '../days/Day-11/files/Home'
+import Day11Register from '../days/Day-11/files/LocalStorage'
+import Day11Login from '../days/Day-11/files/Login'
+import Day11Dashboard from '../days/Day-11/files/Dashboard'
 
 /**
- * ⭐ ALL YOUR DAYS IN ONE SIMPLE LIST!
+ * ⭐ ALL YOUR DAYS IN ONE SIMPLE LIST — NO NEED TO EDIT App.jsx!
  *
- * To add a NEW card (for example DAY - 11):
- *   1. Create your component file:  src/days/Day-11/MyApp.jsx
- *   2. Import it at the top:       import Day11App from './days/Day-11/MyApp'
- *   3. Add ONE object below:
+ * 1) Single-page Day (Day-12):
+ *    {
+ *      dayNumber: 'DAY - 12',
+ *      shortLabel: 'Day-12',
+ *      path: '/day-12',
+ *      title: 'My New Project',
+ *      description: 'Short description.',
+ *      icon: 'zap',
+ *      badgeLabel: 'App.jsx',
+ *      sourceFile: 'Day-12/MyApp.jsx',
+ *      component: Day12App,
+ *    }
  *
- *      {
- *        dayNumber: 'DAY - 11',
- *        shortLabel: 'Day-11',
- *        path: '/day-11',
- *        title: 'My New Project',
- *        description: 'Short description of Day-11.',
- *        icon: 'zap', // blocks | layers | file | route | compass | zap | database | folder | clipboard
- *        badgeLabel: 'App.jsx',
- *        sourceFile: 'Day-11/MyApp.jsx',
- *        component: Day11App,
- *      },
- *
- *   That's it! The Home card AND the route /day-11 work automatically!
+ * 2) Multi-page Day with sub-routes (use reusable <DayRouter />!):
+ *    {
+ *      dayNumber: 'DAY - 12',
+ *      shortLabel: 'Day-12',
+ *      path: '/day-12',
+ *      title: 'My Multi-Page App',
+ *      description: 'Short description.',
+ *      icon: 'route',
+ *      badgeLabel: 'App.jsx',
+ *      sourceFile: 'Day-12/router/MainRouter.jsx',
+ *      component: Day12MainRouter,
+ *      children: [
+ *        { index: true, component: Day12Home },
+ *        { path: 'about', component: Day12About },
+ *        { path: 'contact', component: Day12Contact },
+ *      ],
+ *    }
  */
 export const DAYS_LIST = [
   {
@@ -76,6 +110,21 @@ export const DAYS_LIST = [
     badgeLabel: 'App.jsx',
     sourceFile: 'Day-04/routerproject/src/App.jsx',
     component: Day04Mainrouter,
+    children: [
+      { index: true, component: Day04Home },
+      { path: 'students', component: Day04Student },
+      { path: 'about', component: Day04About },
+      { path: 'contact', component: Day04Content },
+    ],
+    standaloneRoutes: [
+      {
+        path: 'day-04/login',
+        title: 'Student Login',
+        sourceFile: 'Day-04/routerproject/src/assets/pages/Login.jsx',
+        description: 'Standalone login route defined outside Mainrouter in original App.jsx.',
+        component: Day04Login,
+      },
+    ],
   },
   {
     dayNumber: 'DAY - 05',
@@ -87,6 +136,11 @@ export const DAYS_LIST = [
     badgeLabel: 'App.jsx',
     sourceFile: 'Day-05/myapp/src/App.jsx',
     component: Day05Mainrouter,
+    children: [
+      { index: true, component: Day05Home },
+      { path: 'contact', component: Day05Contact },
+      { path: 'about', component: Day05About },
+    ],
   },
   {
     dayNumber: 'DAY - 06',
@@ -109,6 +163,12 @@ export const DAYS_LIST = [
     badgeLabel: 'App.jsx',
     sourceFile: 'Day-07/updatingphase/src/App.jsx',
     component: Day07Render,
+    children: [
+      { index: true, component: Day07Home },
+      { path: 'arr', component: Day07Arr },
+      { path: 'obj', component: Day07Obj },
+      { path: 'arrofobj', component: Day07ArrofObj },
+    ],
   },
   {
     dayNumber: 'DAY - 08',
@@ -142,17 +202,22 @@ export const DAYS_LIST = [
     badgeLabel: 'App.jsx',
     sourceFile: 'Day-10/project/src/App.jsx',
     component: Day10App,
-    },
-  
+  },
   {
     dayNumber: 'DAY - 11',
     shortLabel: 'Day-11',
     path: '/day-11',
-    title: 'Auth Local Storage ',
-    description: 'Main App.js with Login and Register using Email and Password',
+    title: 'Auth Local Storage',
+    description: 'Register, Login, and Dashboard authentication flow using browser localStorage.',
     icon: 'clipboard',
     badgeLabel: 'App.jsx',
-    sourceFile: 'Day-11/project/src/App.jsx',
-    component: Day11,
+    sourceFile: 'Day-11/router/MainRouter.jsx',
+    component: Day11MainRouter,
+    children: [
+      { index: true, component: Day11Home },
+      { path: 'register', component: Day11Register },
+      { path: 'login', component: Day11Login },
+      { path: 'dashboard', component: Day11Dashboard },
+    ],
   },
 ]
