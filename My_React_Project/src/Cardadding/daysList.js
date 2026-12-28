@@ -8,7 +8,7 @@ import Day07Render from '../days/Day-07/Render'
 import Day08App from '../days/Day-08/FileHandling'
 import Day09App from '../days/Day-09/Objfile'
 import Day10App from '../days/Day-10/ControlledState'
-import Day11 from '../days/Day-11/LocalStorage'
+import Day11 from '../days/Day-11/file/LocalStorage'
 
 /**
  * ⭐ ALL YOUR DAYS IN ONE SIMPLE LIST!

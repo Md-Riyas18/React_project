@@ -44,6 +44,15 @@ const NESTED_ROUTES = {
       <Route path="obj" element={<Day07Obj />} />
       <Route path="arrofobj" element={<Day07ArrofObj />} />
     </>
+    ),
+  
+  '/day-11': (
+    <>
+      <Route index element={<Day07Home />} />
+      <Route path="arr" element={<Day07Arr />} />
+      <Route path="obj" element={<Day07Obj />} />
+      <Route path="arrofobj" element={<Day07ArrofObj />} />
+    </>
   ),
 }
 
