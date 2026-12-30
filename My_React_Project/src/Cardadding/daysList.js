@@ -32,7 +32,11 @@ import Day11Register from '../days/Day-11/files/LocalStorage'
 import Day11Login from '../days/Day-11/files/Login'
 import Day11Dashboard from '../days/Day-11/files/Dashboard'
 
-import Day12App from '../days/Day-12/State'
+import Day12MainRouter from '../days/Day-12/router/MainRouter'
+import Day12Home from '../days/Day-12/Home'
+import Day12Counter from '../days/Day-12/Counter'
+import Day12State from '../days/Day-12/State'
+import Day12Timer from '../days/Day-12/Timer'
 
 /**
  * ⭐ ALL YOUR DAYS IN ONE SIMPLE LIST — NO NEED TO EDIT App.jsx!
@@ -227,12 +231,17 @@ export const DAYS_LIST = [
     dayNumber: 'DAY - 12',
     shortLabel: 'Day-12',
     path: '/day-12',
-    title: 'State',
-    description: 'Register, Login, and Dashboard authentication flow using browser localStorage.',
-    icon: 'clipboard',
+    title: 'useEffect & Timers',
+    description: 'Nested router practice with Home, Counter, Interval State, and Live Timer pages.',
+    icon: 'zap',
     badgeLabel: 'App.jsx',
-    sourceFile: 'Day-11/router/MainRouter.jsx',
-    component: Day12App,
-    
+    sourceFile: 'Day-12/router/MainRouter.jsx',
+    component: Day12MainRouter,
+    children: [
+      { index: true, component: Day12Home },
+      { path: 'counter', component: Day12Counter },
+      { path: 'state', component: Day12State },
+      { path: 'timer', component: Day12Timer },
+    ],
   },
 ]
