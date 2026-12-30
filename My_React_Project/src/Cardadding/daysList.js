@@ -32,6 +32,8 @@ import Day11Register from '../days/Day-11/files/LocalStorage'
 import Day11Login from '../days/Day-11/files/Login'
 import Day11Dashboard from '../days/Day-11/files/Dashboard'
 
+import Day12App from '../days/Day-12/State'
+
 /**
  * ⭐ ALL YOUR DAYS IN ONE SIMPLE LIST — NO NEED TO EDIT App.jsx!
  *
@@ -219,5 +221,18 @@ export const DAYS_LIST = [
       { path: 'login', component: Day11Login },
       { path: 'dashboard', component: Day11Dashboard },
     ],
+    },
+  
+  {
+    dayNumber: 'DAY - 12',
+    shortLabel: 'Day-12',
+    path: '/day-12',
+    title: 'State',
+    description: 'Register, Login, and Dashboard authentication flow using browser localStorage.',
+    icon: 'clipboard',
+    badgeLabel: 'App.jsx',
+    sourceFile: 'Day-11/router/MainRouter.jsx',
+    component: Day12App,
+    
   },
 ]
